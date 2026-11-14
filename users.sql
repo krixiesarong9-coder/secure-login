@@ -3,7 +3,7 @@
 -- https://www.phpmyadmin.net/
 --
 -- Host: 127.0.0.1
--- Generation Time: Nov 14, 2026 at 06:43 AM
+-- Generation Time: Nov 14, 2026 at 07:33 AM
 -- Server version: 10.4.32-MariaDB
 -- PHP Version: 8.2.12
 
@@ -43,7 +43,7 @@ CREATE TABLE `users` (
 --
 
 INSERT INTO `users` (`id`, `username`, `email`, `password_hash`, `role`, `created_at`, `failed_attempts`, `locked_until`) VALUES
-(1, 'student01', 'student01@gmail.com', '$2y$10$C2nIVzLJIJZi2vaGsG6Ljub3GVBN1AUepjDRbuBxdqEiOXNC.2NVC', 'student', '2026-11-12 09:55:45', 0, NULL),
+(1, 'student01', 'student01@gmail.com', '$2y$10$C2nIVzLJIJZi2vaGsG6Ljub3GVBN1AUepjDRbuBxdqEiOXNC.2NVC', 'student', '2026-11-12 09:55:45', 5, '2026-11-14 14:33:25'),
 (2, 'gracecarole', 'gracecarole@gmail.com', '$2y$10$AwiMvI6OtBIxV1ziRCZzaunQJo.d5peYw8jFe3tZmqmG..kg1Xxma', 'student', '2026-11-12 13:01:21', 5, '2026-11-12 22:11:37');
 
 --
