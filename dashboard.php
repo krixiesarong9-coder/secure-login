@@ -2,12 +2,19 @@
 <?php
 require_once 'auth.php';
 require_login();
+
+$username = $_SESSION['username'];
+$user_id = $_SESSION['user_id'];
+$role = $_SESSION['role'];
 ?>
 
 <!DOCTYPE html>
-<html>
+<html lang="en">
 <head>
-<title>Student Dashboard</title>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+<title>Role-Based Dashboard</title>
 
 <style>
 * {
@@ -28,6 +35,7 @@ body {
 .container {
     background: white;
     width: 500px;
+    max-width: 100%;
     padding: 40px;
     border-radius: 15px;
     box-shadow: 0 10px 30px rgba(0,0,0,.3);
@@ -53,6 +61,26 @@ h1 {
 
 .info strong {
     color: #243b55;
+}
+
+h2 {
+    color: #243b55;
+    margin-top: 30px;
+}
+
+.menu a {
+    display: block;
+    background: #4776e6;
+    color: white;
+    padding: 13px;
+    margin-bottom: 12px;
+    border-radius: 7px;
+    text-align: center;
+    text-decoration: none;
+}
+
+.menu a:hover {
+    background: #243b55;
 }
 
 .logout {
@@ -84,20 +112,52 @@ h1 {
 
     <div class="info">
         <strong>Username:</strong>
-        <?php echo htmlspecialchars($_SESSION['username']); ?>
+        <?= htmlspecialchars($username) ?>
     </div>
 
     <div class="info">
         <strong>User ID:</strong>
-        <?php echo htmlspecialchars((string)$_SESSION['user_id']); ?>
+        <?= htmlspecialchars((string)$user_id) ?>
     </div>
 
     <div class="info">
         <strong>Role:</strong>
-        <?php echo htmlspecialchars($_SESSION['role']); ?>
+        <?= htmlspecialchars(ucfirst($role)) ?>
     </div>
 
-    <a href="logout.php" class="logout">Logout</a>
+    <h2>Dashboard Menu</h2>
+
+    <div class="menu">
+
+        <?php if ($role === 'admin'): ?>
+
+            <a href="admin/manage_users.php">
+                Manage Users
+            </a>
+
+            <a href="instructor/encode_grades.php">
+                Encode Grades
+            </a>
+
+        <?php elseif ($role === 'instructor'): ?>
+
+            <a href="instructor/encode_grades.php">
+                Encode Grades
+            </a>
+
+        <?php elseif ($role === 'student'): ?>
+
+            <a href="student/my_grades.php">
+                My Grades
+            </a>
+
+        <?php endif; ?>
+
+    </div>
+
+    <a href="logout.php" class="logout">
+        Logout
+    </a>
 
 </div>
 
